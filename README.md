@@ -14,6 +14,12 @@ Open http://localhost:8000.
 
 The AI runs on the PwC GenAI service. The key is read from `~/.aibrain/genai.env` or a `.env` file here (see `.env.example`). Without a key the demo still works and gives labelled demo answers.
 
+## On Vercel
+
+Import the repo in Vercel; it finds the app in `app/main.py` by itself. Add `GENAI_API_KEY` (and any other `GENAI_` setting from `.env.example`) under Settings → Environment Variables. `vercel.json` runs the app in Frankfurt.
+
+On Vercel the database lives in `/tmp` and starts again from the sample packs whenever the server restarts, for example after a quiet spell or a new deploy. Everyone who opens the link shares the same wallet and data. "Sync a folder on this computer" does not work there, and uploads are limited to 4.5 MB.
+
 ## What you can do
 
 **As a consultancy (the start page)**

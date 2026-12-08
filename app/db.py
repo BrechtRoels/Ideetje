@@ -1,10 +1,16 @@
 """SQLite storage for the demo. One file, created on first start."""
 from __future__ import annotations
 
+import os
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parent.parent / "demo.db"
+# On Vercel only /tmp is writable, and it is emptied whenever the server restarts:
+# the demo then starts again from the sample packs.
+if os.environ.get("VERCEL"):
+    DB_PATH = Path("/tmp/demo.db")
+else:
+    DB_PATH = Path(__file__).resolve().parent.parent / "demo.db"
 START_CREDITS = 20
 
 SCHEMA = """
